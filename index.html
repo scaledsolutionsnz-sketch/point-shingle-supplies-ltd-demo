@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Point Shingle Supplies Ltd | Shingle & Aggregate — Pleasant Point, South Canterbury</title>
+  <meta name="description" content="Point Shingle Supplies Ltd — quality river shingle, crushed aggregate, drainage metal and bulk gravel for builders, farmers and homeowners across South Canterbury." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────── */
+    :root {
+      --primary:   #1c1712;
+      --primary-2: #2a2118;
+      --primary-3: #342a1f;
+      --accent:    #d97706;
+      --accent-lt: #f59e0b;
+      --accent-dk: #b45309;
+      --off-white: #f5f0ea;
+      --stone:     #e8e0d4;
+      --muted:     #9a8c7e;
+      --text:      #2d2519;
+      --radius:    14px;
+      --shadow:    0 4px 24px rgba(0,0,0,0.18);
+      --transition: 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    /* ─── Reset & Base ──────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; line-height: 1.15; }
+
+    /* ─── Nav ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0;
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled {
+      background: var(--primary);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 68px;
+      max-width: none;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo span {
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent-lt); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      font-weight: 700 !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.88rem !important;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+    .nav-cta:hover {
+      background: var(--accent-lt) !important;
+      transform: translateY(-1px);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ─── Hero ──────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    #hero.loaded .hero-bg { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(28,23,18,0.82) 0%, rgba(28,23,18,0.55) 60%, rgba(217,119,6,0.18) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2rem;
+      max-width: 860px;
+      margin-left: 6vw;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(217,119,6,0.22);
+      border: 1px solid rgba(217,119,6,0.45);
+      color: var(--accent-lt);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.05;
+    }
+    .hero-content h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-content p {
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      color: rgba(255,255,255,0.78);
+      font-weight: 300;
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 28px rgba(217,119,6,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--accent-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(217,119,6,0.45);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.08);
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 3rem;
+      right: 5vw;
+      display: flex;
+      gap: 2.5rem;
+      z-index: 2;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-stat span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ─── Section Shared ────────────────────────── */
+    section { position: relative; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .section-title.light { color: #fff; }
+    .section-body {
+      font-size: 1.02rem;
+      color: #5a4e41;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+    .section-body.light { color: rgba(255,255,255,0.72); }
+
+    /* ─── About ─────────────────────────────────── */
+    #about {
+      padding: 7rem 2rem;
+      background: #fff;
+    }
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1.2rem 1.6rem;
+      border-radius: var(--radius);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 30px rgba(217,119,6,0.4);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .about-badge small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 0.2rem;
+    }
+    .about-text { }
+    .about-text .section-body { margin-top: 1.2rem; max-width: 480px; }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--off-white);
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .pillar-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pillar h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    .pillar p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── Products ──────────────────────────────── */
+    #products {
+      padding: 7rem 2rem;
+      background: var(--primary);
+      clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+      margin: -2px 0;
+    }
+    .products-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: var(--primary-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(217,119,6,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(217,119,6,0.3);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(217,119,6,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      transition: background var(--transition);
+    }
+    .product-card:hover .product-icon { background: rgba(217,119,6,0.28); }
+    .product-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .product-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.65;
+    }
+    .product-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(217,119,6,0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+    }
+
+    /* ─── Gallery ───────────────────────────────── */
+    #gallery {
+      padding: 7rem 2rem;
+      background: var(--off-white);
+    }
+    .gallery-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-header {
+      margin-bottom: 3rem;
+      max-width: 540px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-rows: 320px;
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,23,18,0.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    /* ─── Reviews ───────────────────────────────── */
+    #reviews {
+      padding: 7rem 2rem;
+      background: var(--primary-3);
+      clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+      margin: -2px 0;
+    }
+    .reviews-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .rating-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .stars-lg { color: var(--accent); font-size: 1.6rem; letter-spacing: 2px; }
+    .rating-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .rating-count { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217,119,6,0.25);
+    }
+    .review-stars { color: var(--accent); font-size: 1rem; margin-bottom: 0.9rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-author-info strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .review-author-info span {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .google-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 3rem;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.8rem;
+    }
+
+    /* ─── Contact ───────────────────────────────── */
+    #contact {
+      padding: 7rem 2rem;
+      background: var(--off-white);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-info .section-body { margin-top: 1.2rem; margin-bottom: 2.5rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-detail-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(217,119,6,0.3);
+    }
+    .contact-detail-body strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .contact-detail-body a, .contact-detail-body span {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .contact-detail-body a:hover { color: var(--accent); }
+    .service-area {
+      margin-top: 2.5rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--primary);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+    }
+    .service-area h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .service-area p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: 18px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      border: 1px solid var(--stone);
+    }
+    .contact-form-wrap h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .contact-form-wrap > p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--off-white);
+      border: 1.5px solid var(--stone);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      width: 100%;
+      appearance: none;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: #b0a090; }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217,119,6,0.12);
+    }
+    .form-field textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.95rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 24px rgba(217,119,6,0.35);
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: var(--accent-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(217,119,6,0.45);
+    }
+
+    /* ─── Footer ────────────────────────────────── */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.55);
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-logo { margin-bottom: 1rem; font-size: 1.1rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+    .footer-bottom a { color: var(--accent); }
+
+    /* ─── Animations ────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .stagger-1 { transition-delay: 0.08s; }
+    .stagger-2 { transition-delay: 0.16s; }
+    .stagger-3 { transition-delay: 0.24s; }
+    .stagger-4 { transition-delay: 0.32s; }
+    .stagger-5 { transition-delay: 0.40s; }
+    .stagger-6 { transition-delay: 0.48s; }
+
+    /* ─── Mobile ────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      }
+      .nav-links.open a { font-size: 1rem; }
+      .hamburger { display: flex; }
+      .hero-content { margin-left: 0; }
+      .hero-stats { display: none; }
+      .about-inner,
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-badge { right: 0; bottom: -1rem; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        height: auto;
+      }
+      .gallery-grid .gallery-item:first-child { grid-column: span 2; height: 240px; }
+      .gallery-grid .gallery-item:not(:first-child) { height: 180px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .about-pillars { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      #products { clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%); }
+      #reviews { clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%); }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Point <span>Shingle</span> Supplies</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Pleasant Point, South Canterbury</div>
+      <h1>Point Shingle<br /><em>Supplies</em></h1>
+      <p>Quality shingle, aggregate &amp; gravel delivered across South Canterbury — for builders, farmers and homeowners who need the right material, on time.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get a Quote ↓</a>
+        <a href="#products" class="btn-outline">Our Products</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>Local</strong>
+        <span>Pleasant Point based</span>
+      </div>
+      <div class="hero-stat">
+        <strong>Bulk</strong>
+        <span>Delivery available</span>
+      </div>
+      <div class="hero-stat">
+        <strong>4.7★</strong>
+        <span>Customer rating</span>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────── -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-image-wrap fade-up">
+        <img
+          src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80"
+          alt="Shingle and aggregate stockpiles at Point Shingle Supplies"
+        />
+        <div class="about-badge">
+          Cody &amp; the team
+          <small>Your local suppliers</small>
+        </div>
+      </div>
+      <div class="about-text fade-up stagger-2">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">South Canterbury's<br />Aggregate Specialists</h2>
+        <p class="section-body">Point Shingle Supplies has been providing quality shingle, gravel, and aggregate to South Canterbury's builders, farmers, and homeowners for years. Based in Pleasant Point, we know the terrain, the projects, and exactly what material gets the job done right.</p>
+        <p class="section-body" style="margin-top:1rem;">Cody and the team take pride in sourcing top-grade material and getting it to you when you need it — no runaround, no delays. Whether you're laying a driveway, draining a paddock, or building a house, we've got the aggregate to match.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🏔️</div>
+            <div>
+              <h4>Local Knowledge</h4>
+              <p>We know South Canterbury soils and drainage needs inside out.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🚛</div>
+            <div>
+              <h4>Reliable Delivery</h4>
+              <p>Bulk delivery across the region — on your schedule.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">✅</div>
+            <div>
+              <h4>Quality Material</h4>
+              <p>Consistent grading, clean product, every load.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📞</div>
+            <div>
+              <h4>Easy to Deal With</h4>
+              <p>Call Cody directly — straight answers, fast quotes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCTS ──────────────────────────────────── -->
+  <section id="products">
+    <div class="products-inner">
+      <div class="products-header">
+        <div>
+          <p class="section-label" style="color:var(--accent)">What We Supply</p>
+          <h2 class="section-title light">Our Products</h2>
+        </div>
+        <a href="#contact" class="btn-primary" style="align-self:flex-end">Request a Quote →</a>
+      </div>
+      <div class="products-grid">
+        <div class="product-card fade-up stagger-1">
+          <div class="product-icon">🪨</div>
+          <h3>River Shingle</h3>
+          <p>Naturally rounded river shingle — ideal for drainage, paths, landscaping, and decorative applications. Available in multiple grades.</p>
+          <span class="product-tag">Most Popular</span>
+        </div>
+        <div class="product-card fade-up stagger-2">
+          <div class="product-icon">⚙️</div>
+          <h3>Crushed Aggregate</h3>
+          <p>High-strength crushed aggregate for concrete mixes, base courses, and structural fill. Consistent grading for reliable results.</p>
+          <span class="product-tag">Building Grade</span>
+        </div>
+        <div class="product-card fade-up stagger-3">
+          <div class="product-icon">💧</div>
+          <h3>Drainage Metal</h3>
+          <p>Free-draining metal for agricultural drainage, soakpits, French drains, and residential drainage systems. Clean and consistent.</p>
+          <span class="product-tag">Farmers' Choice</span>
+        </div>
+        <div class="product-card fade-up stagger-4">
+          <div class="product-icon">🌱</div>
+          <h3>Top Dressing</h3>
+          <p>Quality topdressing material for lawns, paddocks, and rural properties. Helps level surfaces and improve drainage across large areas.</p>
+          <span class="product-tag">Rural &amp; Residential</span>
+        </div>
+        <div class="product-card fade-up stagger-5">
+          <div class="product-icon">🛤️</div>
+          <h3>Driveways &amp; Paths</h3>
+          <p>The right aggregate for long-lasting driveways and access tracks. We'll help you choose the correct grade and depth for your ground conditions.</p>
+          <span class="product-tag">All Weather</span>
+        </div>
+        <div class="product-card fade-up stagger-6">
+          <div class="product-icon">🚚</div>
+          <h3>Bulk Delivery</h3>
+          <p>Large-volume delivery across South Canterbury. From a few tonnes to truckloads — we have the capacity to supply big projects on time.</p>
+          <span class="product-tag">Region-Wide</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ───────────────────────────────────── -->
+  <section id="gallery">
+    <div class="gallery-inner">
+      <div class="gallery-header fade-up">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Aggregate in Action</h2>
+        <p class="section-body" style="margin-top:0.8rem;">From rural access tracks to residential driveways, our material handles it all — on time and on budget.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up stagger-1">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Large aggregate stockpile" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up stagger-2">
+          <img src="https://images.unsplash.com/photo-1581094289810-adf5d25690b4?w=800&q=80" alt="Gravel delivery and construction site" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up stagger-3">
+          <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=80" alt="River shingle and aggregate closeup" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ───────────────────────────────────── -->
+  <section id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-header fade-up">
+        <p class="section-label" style="color:var(--accent)">Customer Reviews</p>
+        <h2 class="section-title light">What People Are Saying</h2>
+        <div class="rating-display">
+          <span class="stars-lg">★★★★★</span>
+          <span class="rating-num">4.7</span>
+          <span class="rating-count">— Google Reviews</span>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card fade-up stagger-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"We've used Point Shingle Supplies on several builds around South Canterbury. Cody always delivers a quality product and the service is fast. Never had a bad load — we keep coming back."</p>
+          <div class="review-author">
+            <div class="review-avatar">MB</div>
+            <div class="review-author-info">
+              <strong>Matt B.</strong>
+              <span>Builder, Timaru</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card fade-up stagger-2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Got drainage metal delivered to the farm out past Temuka — on time and exactly what we needed. Cody was helpful on the phone and the pricing was fair. Highly recommend."</p>
+          <div class="review-author">
+            <div class="review-avatar">JW</div>
+            <div class="review-author-info">
+              <strong>Jenny W.</strong>
+              <span>Farmer, South Canterbury</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card fade-up stagger-3">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"Sorted our driveway in Pleasant Point — they recommended the right shingle grade and got it out quickly. Looks great and hasn't shifted at all. Cheers Cody!"</p>
+          <div class="review-author">
+            <div class="review-avatar">DL</div>
+            <div class="review-author-info">
+              <strong>Dave L.</strong>
+              <span>Homeowner, Pleasant Point</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="google-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Verified Google Reviews
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────── -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info fade-up">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Request a Quote<br />or Ask Us Anything</h2>
+        <p class="section-body">Need shingle, aggregate, or gravel? Get in touch with Cody and the team — we'll sort you out with the right product and an honest price.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-body">
+              <strong>Phone</strong>
+              <a href="tel:0272678829">027 267 8829</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div class="contact-detail-body">
+              <strong>Email</strong>
+              <a href="mailto:pointshinglesupplies@gmail.com">pointshinglesupplies@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-body">
+              <strong>Location</strong>
+              <span>Pleasant Point, South Canterbury, NZ</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-area">
+          <h4>Serving South Canterbury</h4>
+          <p>We deliver across South Canterbury including Timaru, Temuka, Pleasant Point, Fairlie, Geraldine, and surrounding areas. Contact us to confirm delivery to your location.</p>
+        </div>
+      </div>
+      <div class="contact-form-wrap fade-up stagger-2">
+        <h3>Request a Quote</h3>
+        <p>Fill in your details and we'll get back to you promptly.</p>
+        <form action="https://api.staticforms.xyz/submit" method="post">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+          <div class="form-row">
+            <div class="form-field">
+              <label>First Name</label>
+              <input type="text" name="firstName" placeholder="First name" required />
+            </div>
+            <div class="form-field">
+              <label>Last Name</label>
+              <input type="text" name="lastName" placeholder="Last name" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" name="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-field">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="027 000 0000" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Product Required</label>
+            <select name="product" required>
+              <option value="" disabled selected>Select a product</option>
+              <option>River Shingle</option>
+              <option>Crushed Aggregate</option>
+              <option>Drainage Metal</option>
+              <option>Top Dressing</option>
+              <option>Driveway Material</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Message</label>
+            <textarea name="message" placeholder="Quantity, delivery address, and any other details..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Request a Quote →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo">Point <span style="color:var(--accent)">Shingle</span> Supplies</div>
+          <p>Quality shingle, aggregate and gravel for South Canterbury's builders, farmers, and homeowners. Based in Pleasant Point — delivering across the region.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#products">River Shingle</a></li>
+            <li><a href="#products">Crushed Aggregate</a></li>
+            <li><a href="#products">Drainage Metal</a></li>
+            <li><a href="#products">Top Dressing</a></li>
+            <li><a href="#products">Driveway Material</a></li>
+            <li><a href="#products">Bulk Delivery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0272678829">027 267 8829</a></li>
+            <li><a href="mailto:pointshinglesupplies@gmail.com">pointshinglesupplies@gmail.com</a></li>
+            <li><a href="#contact">Request a Quote</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Point Shingle Supplies Ltd. All rights reserved.</span>
+        <span>Pleasant Point, South Canterbury, NZ</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JS ──────────────────────────────────────── -->
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Hero parallax / load
+    const hero = document.getElementById('hero');
+    window.addEventListener('load', () => hero.classList.add('loaded'));
+
+    // IntersectionObserver fade-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
